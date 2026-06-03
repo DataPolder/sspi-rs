@@ -1,8 +1,8 @@
 use std::io;
 
 use byteorder::{LittleEndian, WriteBytesExt};
-use rand::prelude::StdRng;
-use rand::{RngCore, SeedableRng};
+use rand::rngs::{StdRng, SysRng};
+use rand_core::{Rng as _, SeedableRng as _};
 
 use crate::crypto::Rc4;
 use crate::ntlm::messages::computations::*;
@@ -122,7 +122,7 @@ pub(crate) fn write_authenticate(
 
     let session_key = if context.flags.contains(NegotiateFlags::NTLM_SSP_NEGOTIATE_KEY_EXCH) {
         let mut session_key = [0; SESSION_KEY_SIZE];
-        let mut rand = StdRng::try_from_os_rng()?;
+        let mut rand = StdRng::try_from_rng(&mut SysRng)?;
         rand.fill_bytes(session_key.as_mut());
         session_key
     } else {

@@ -14,8 +14,8 @@ use picky_krb::crypto::CipherSuite;
 use picky_krb::data_types::{KrbResult, ResultExt};
 use picky_krb::gss_api::NegTokenTarg1;
 use picky_krb::messages::TgsRep;
-use rand::prelude::StdRng;
-use rand::{RngCore, SeedableRng};
+use rand::rngs::{StdRng, SysRng};
+use rand_core::{Rng as _, SeedableRng as _};
 
 use self::extractors::{
     extract_ap_rep_from_neg_token_targ, extract_encryption_params_from_as_rep, extract_seq_number_from_ap_rep,
@@ -135,7 +135,7 @@ pub async fn initialize_security_context<'a>(
             };
             client.realm = Some(realm.clone());
 
-            let mut rand = StdRng::try_from_os_rng()?;
+            let mut rand = StdRng::try_from_rng(&mut SysRng)?;
             let options = GenerateAsReqOptions {
                 realm: &realm,
                 username: &username,

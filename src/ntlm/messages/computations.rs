@@ -5,8 +5,8 @@ use std::io::{self, Read, Write};
 use std::sync::LazyLock;
 
 use byteorder::{LittleEndian, ReadBytesExt, WriteBytesExt};
-use rand::prelude::StdRng;
-use rand::{RngCore, SeedableRng};
+use rand::rngs::{StdRng, SysRng};
+use rand_core::{Rng as _, SeedableRng as _};
 use time::OffsetDateTime;
 
 use crate::channel_bindings::ChannelBindings;
@@ -117,7 +117,7 @@ pub(super) fn get_authenticate_target_info(
 
 pub(super) fn generate_challenge() -> crate::Result<[u8; CHALLENGE_SIZE]> {
     let mut challenge = [0; CHALLENGE_SIZE];
-    let mut rand = StdRng::try_from_os_rng()?;
+    let mut rand = StdRng::try_from_rng(&mut SysRng)?;
     rand.fill_bytes(challenge.as_mut());
     Ok(challenge)
 }

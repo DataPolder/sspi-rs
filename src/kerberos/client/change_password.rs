@@ -1,7 +1,7 @@
 use picky_krb::crypto::CipherSuite;
 use picky_krb::messages::KrbPrivMessage;
-use rand::prelude::StdRng;
-use rand::{RngCore, SeedableRng};
+use rand::rngs::{StdRng, SysRng};
+use rand_core::{Rng as _, SeedableRng as _};
 
 use crate::builders::ChangePassword;
 use crate::generator::YieldPointLocal;
@@ -38,7 +38,7 @@ pub async fn change_password<'a>(
     let realm = &get_client_principal_realm(username, domain);
     let hostname = unwrap_hostname(client.config.client_computer_name.as_deref())?;
 
-    let mut rand = StdRng::try_from_os_rng()?;
+    let mut rand = StdRng::try_from_rng(&mut SysRng)?;
     let nonce = &rand.next_u32().to_ne_bytes();
 
     let options = GenerateAsReqOptions {
