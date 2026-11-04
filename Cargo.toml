@@ -89,7 +89,7 @@ sha2 = "0.11"
 num-derive = "0.4"
 num-traits = { version = "0.2", default-features = false }
 
-picky = { version = "=7.0.0-rc.25", default-features = false }
+picky = { version = "=7.0.0-rc.27", default-features = false }
 picky-asn1 = "0.10"
 picky-asn1-der = "0.5"
 picky-asn1-x509 = "0.15"
@@ -202,20 +202,10 @@ tokio = { workspace = true, features = ["time", "rt", "rt-multi-thread"] }
 # Pin transitive dependencies
 # TODO: Remove when stable versions will be released
 # RustCrypto crates
+# DataPolder: picky 7.0.0-rc.27 no longer pins the elliptic-curve and dalek
+# RCs, so neither does this; only pkcs1 stays (picky still pins it). Exact RC
+# pins conflict with stable p256 0.14 / ecdsa 0.17 elsewhere in a workspace.
 pkcs1 = "=0.8.0-rc.4"
-p256 = "=0.14.0-rc.14"
-primeorder = "=0.14.0-rc.14"
-p384 = "=0.14.0-rc.14"
-p521 = "=0.14.0-rc.14"
-
-# "Zero-knowledge Cryptography in Rust" crates
-rustcrypto-ff = "=0.14.0-rc.1"
-rustcrypto-ff_derive = "=0.14.0-rc.0"
-rustcrypto-group = "=0.14.0-rc.1"
-
-# "dalek cryptography" crates
-ed25519-dalek = "=3.0.0-rc.1"
-curve25519-dalek = "=5.0.0-rc.1"
 
 [dev-dependencies]
 base64.workspace = true
